@@ -15,9 +15,14 @@ npm start
 ```
 Buka http://localhost:3000
 
-## Latihan yang Bisa Dilakukan
-1. **Lockfile**: Perhatikan `package-lock.json` terbentuk. Commit file ini.
-2. **Reproducible install**: Hapus `node_modules`, lalu jalankan `npm ci`. Bandingkan hasilnya.
-3. **Audit keamanan**: Jalankan `npm audit` dan perbaiki jika ada temuan.
-4. **Build Docker**: `docker build -t latihan-app:1.0.0 .` lalu `docker run -p 3000:3000 latihan-app:1.0.0`
-5. **Pin versi**: Coba ubah `express` menjadi `^4.18.2` di `package.json`, jalankan `npm install`, lalu kembalikan ke versi exact dan `npm ci`.
+## CI/CD
+Pipeline GitHub Actions (`.github/workflows/ci.yml`) menjalankan:
+1. **build** — lint, test, build
+2. **security-audit** — `npm audit --audit-level=high`
+3. **docker-build** — build image container multi-stage
+4. **reproducible-check** — verifikasi `npm ci` menghasilkan output identik
+
+### Latihan CI
+- Push ke branch `main` -> lihat pipeline berjalan
+- Sengaja rusak `index.js` -> lihat pipeline gagal (fail fast)
+- Tambah dependensi rentan -> lihat `security-audit` gagal
